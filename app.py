@@ -21,9 +21,9 @@ DEFAULT_CORPUS = str(Path(__file__).parent / "documents")
 def _get_api_key() -> str:
     """Return API key from st.secrets (Streamlit Cloud) or environment (local)."""
     try:
-        return st.secrets.get("OPENAI_API_KEY", os.getenv("OPENAI_API_KEY", ""))
+        return st.secrets.get("WCD_OPENAI_API_KEY", os.getenv("WCD_OPENAI_API_KEY", ""))
     except Exception:
-        return os.getenv("OPENAI_API_KEY", "")
+        return os.getenv("WCD_OPENAI_API_KEY", "")
 
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(page_title="Local RAG", page_icon="📚", layout="wide")
@@ -55,7 +55,7 @@ with st.sidebar:
         "OpenAI API Key",
         value=_get_api_key(),
         type="password",
-        help="Required for GPT-4o-mini generation. On Streamlit Cloud, set it in App Settings → Secrets.",
+        help="Required for GPT-4o-mini generation. On Streamlit Cloud, set WCD_OPENAI_API_KEY in App Settings → Secrets.",
     )
 
     st.divider()
